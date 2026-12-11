@@ -1,0 +1,2645 @@
+{
+  "when": "2026-12-11T14:34:41.667Z",
+  "url": "https://takeout-fixer.pages.dev/app",
+  "browser": "Chrome 158.0.8127.108",
+  "node": "v26.14.0",
+  "platform": "darwin",
+  "exiftool": "13.61",
+  "timeZone": "America/New_York",
+  "fixture": [
+    "takeout-fixture-001.zip",
+    "takeout-fixture-002.zip"
+  ],
+  "appSeconds": 2.131,
+  "cases": "58/58",
+  "assertions": "280/280",
+  "appSummary": "63 photos & videos 54 matched to JSON 6 without JSON 3 ambiguous 1 JSON without photo",
+  "appResult": "45 date/location written 7 already correct, kept as-is 5 file date set only 3 no JSON, left unchanged 3 ambiguous, left unchanged 1 JSON without photo",
+  "network": {
+    "requests": 4,
+    "foreignHostsDuringLoad": [],
+    "usageEventsBlocked": 3
+  },
+  "whole": [
+    {
+      "name": "unzip -t: output ZIP is valid",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "every input photo/video is in the output",
+      "ok": true,
+      "detail": "63/63"
+    },
+    {
+      "name": "report CSV has one row per input photo/video",
+      "ok": true,
+      "detail": "63/63"
+    },
+    {
+      "name": "privacy: no request after loading files carries more than 2 KB",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "privacy: no request to another host while analysing/fixing",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "name": "no console errors in the page",
+      "ok": true,
+      "detail": ""
+    }
+  ],
+  "results": [
+    {
+      "id": "K1-old-style",
+      "desc": "IMG.jpg + IMG.jpg.json (old naming)",
+      "file": "IMG_0001.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:07:03 12:00:00",
+        "offset": "-04:00",
+        "gps": "21.0285, 105.8048",
+        "fileDate": "2019-07-03 16:00 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:07:03 12:00:00 want 2019:07:03 12:00:00"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -04:00 want -04:00"
+        },
+        {
+          "name": "GPS latitude",
+          "ok": true,
+          "detail": "got 21.028511"
+        },
+        {
+          "name": "GPS longitude",
+          "ok": true,
+          "detail": "got 105.804817"
+        },
+        {
+          "name": "file date after unzip",
+          "ok": true,
+          "detail": "2019-07-03T16:00:00.000Z"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "K2-supplemental",
+      "desc": ".supplemental-metadata.json (2024+ naming), no GPS in JSON",
+      "file": "IMG_0002.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:01:09 07:00:00",
+        "offset": "-05:00",
+        "gps": "—",
+        "fileDate": "2019-01-09 12:00 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:01:09 07:00:00 want 2019:01:09 07:00:00"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -05:00 want -05:00"
+        },
+        {
+          "name": "no GPS written",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "file date after unzip",
+          "ok": true,
+          "detail": "2019-01-09T12:00:00.000Z"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "K3-supp-cut-46",
+      "desc": "supplemental name cut at 46 chars → \".supplemental-metada.json\"; DST start edge",
+      "file": "PXL_20190518_123456789.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:03:10 03:30:00",
+        "offset": "-04:00",
+        "gps": "—",
+        "fileDate": "2019-03-10 07:30 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:03:10 03:30:00 want 2019:03:10 03:30:00"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -04:00 want -04:00"
+        },
+        {
+          "name": "file date after unzip",
+          "ok": true,
+          "detail": "2019-03-10T07:30:00.000Z"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "K3-supp-cut-short",
+      "desc": "supplemental cut to \".supplem.json\"; JSON beats date in file name; DST end (1st 01:30)",
+      "file": "Screenshot_20190601-101112_Messages.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:11:03 01:30:00",
+        "offset": "-04:00",
+        "gps": "—",
+        "fileDate": "2019-11-03 05:30 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:11:03 01:30:00 want 2019:11:03 01:30:00"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -04:00 want -04:00"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "K3-supp-cut-title-differs",
+      "desc": "cut supplemental name, title ≠ file name (renamed upload): must match by file name",
+      "file": "PXL_20190520_111111111.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:05:20 07:00:00",
+        "offset": "-04:00",
+        "gps": "—",
+        "fileDate": "2019-05-20 11:00 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:05:20 07:00:00 want 2019:05:20 07:00:00"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -04:00 want -04:00"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "TZ-dst-repeated-hour",
+      "desc": "DST end, 2nd 01:30 — same wall clock, offset must differ",
+      "file": "IMG_0005.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:11:03 01:30:00",
+        "offset": "-05:00",
+        "gps": "—",
+        "fileDate": "2019-11-03 06:30 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:11:03 01:30:00 want 2019:11:03 01:30:00"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -05:00 want -05:00"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "K3-long-name-old",
+      "desc": "long media name, old-style JSON cut to 46 chars",
+      "file": "Screenshot_20190601-101112_Some Very Long App Name Here.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:06:08 09:20:00",
+        "offset": "-04:00",
+        "gps": "48.8566, 2.3522",
+        "fileDate": "2019-06-08 13:20 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:06:08 09:20:00 want 2019:06:08 09:20:00"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -04:00 want -04:00"
+        },
+        {
+          "name": "GPS latitude",
+          "ok": true,
+          "detail": "got 48.856613"
+        },
+        {
+          "name": "GPS longitude",
+          "ok": true,
+          "detail": "got 2.352222"
+        },
+        {
+          "name": "file date after unzip",
+          "ok": true,
+          "detail": "2019-06-08T13:20:00.000Z"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "K5-same-46-prefix-A",
+      "desc": "two long names share 46 chars; JSON \"(1)\" disambiguated by title (A)",
+      "file": "Screenshot_20190702-090807_Another Long Application Alpha.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:06:19 23:06:40",
+        "offset": "-04:00",
+        "gps": "—",
+        "fileDate": "2019-06-20 03:06 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:06:19 23:06:40 want 2019:06:19 23:06:40"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -04:00 want -04:00"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "K5-same-46-prefix-B",
+      "desc": "two long names share 46 chars; JSON \"(1)\" disambiguated by title (B)",
+      "file": "Screenshot_20190702-090807_Another Long Application Beta.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:06:25 18:00:00",
+        "offset": "-04:00",
+        "gps": "—",
+        "fileDate": "2019-06-25 22:00 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:06:25 18:00:00 want 2019:06:25 18:00:00"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -04:00 want -04:00"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "K4-dup-old-0",
+      "desc": "IMG_0008.jpg vs IMG_0008(1).jpg — original keeps its own JSON",
+      "file": "IMG_0008.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:02:12 14:33:20",
+        "offset": "-05:00",
+        "gps": "—",
+        "fileDate": "2019-02-12 19:33 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:02:12 14:33:20 want 2019:02:12 14:33:20"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -05:00 want -05:00"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "K4-dup-old-1",
+      "desc": "IMG_0008(1).jpg ↔ IMG_0008.jpg(1).json (bracket swap)",
+      "file": "IMG_0008(1).jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:02:24 04:20:00",
+        "offset": "-05:00",
+        "gps": "—",
+        "fileDate": "2019-02-24 09:20 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:02:24 04:20:00 want 2019:02:24 04:20:00"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -05:00 want -05:00"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "K4-dup-new-1",
+      "desc": "IMG_0009(1).jpg ↔ IMG_0009.jpg.supplemental-metadata(1).json",
+      "file": "IMG_0009(1).jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:03:19 08:53:20",
+        "offset": "-04:00",
+        "gps": "—",
+        "fileDate": "2019-03-19 12:53 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:03:19 08:53:20 want 2019:03:19 08:53:20"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -04:00 want -04:00"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "K4-dup-no-borrow",
+      "desc": "IMG_0044(1).jpg has no own JSON: must NOT borrow IMG_0044.jpg.json",
+      "file": "IMG_0044(1).jpg",
+      "status": "no_json",
+      "note": "no JSON found",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "—",
+        "offset": "",
+        "gps": "—",
+        "fileDate": "2024-05-01 00:00 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got no_json want no_json"
+        },
+        {
+          "name": "bytes unchanged",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "K6-edited",
+      "desc": "IMG_0010-edited.jpg uses IMG_0010.jpg.json; keeps Orientation=6",
+      "file": "IMG_0010-edited.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:04:11 12:26:40",
+        "offset": "-04:00",
+        "gps": "21.0285, 105.8048",
+        "fileDate": "2019-04-11 16:26 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:04:11 12:26:40 want 2019:04:11 12:26:40"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -04:00 want -04:00"
+        },
+        {
+          "name": "GPS latitude",
+          "ok": true,
+          "detail": "got 21.028511"
+        },
+        {
+          "name": "GPS longitude",
+          "ok": true,
+          "detail": "got 105.804817"
+        },
+        {
+          "name": "kept IFD0:Orientation",
+          "ok": true,
+          "detail": "got 6"
+        },
+        {
+          "name": "kept IFD0:Make",
+          "ok": true,
+          "detail": "got samsung"
+        },
+        {
+          "name": "kept IFD0:ImageDescription",
+          "ok": true,
+          "detail": "got keep me"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "K6-edited-german",
+      "desc": "-bearbeitet suffix (German UI)",
+      "file": "IMG_0011-bearbeitet.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:04:23 02:13:20",
+        "offset": "-04:00",
+        "gps": "—",
+        "fileDate": "2019-04-23 06:13 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:04:23 02:13:20 want 2019:04:23 02:13:20"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -04:00 want -04:00"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "K7-live-photo-heic",
+      "desc": "HEIC still: not writable → file date only",
+      "file": "IMG_0012.HEIC",
+      "status": "file_date_only",
+      "note": "HEIC has no date inside and cannot be edited in the browser yet — file date set",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "—",
+        "offset": "",
+        "gps": "—",
+        "fileDate": "2019-05-04 20:00 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got file_date_only want file_date_only"
+        },
+        {
+          "name": "bytes unchanged",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "file date after unzip",
+          "ok": true,
+          "detail": "2019-05-04T20:00:00.000Z"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "HEIC-has-date",
+      "desc": "iPhone HEIC with EXIF date + GPS: report \"already has date\", bytes untouched",
+      "file": "IMG_8001.HEIC",
+      "status": "already_ok",
+      "note": "kept existing date 2024:03:15 09:30:00 (HEIC, file left as-is)",
+      "before": {
+        "date": "2024:03:15 09:30:00",
+        "gps": "10.7769, 106.7009",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2024:03:15 09:30:00",
+        "offset": "+07:00",
+        "gps": "10.7769, 106.7009",
+        "fileDate": "2024-03-15 02:30 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got already_ok want already_ok"
+        },
+        {
+          "name": "bytes unchanged",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "file date after unzip",
+          "ok": true,
+          "detail": "2024-03-15T02:30:00.000Z"
+        },
+        {
+          "name": "report note mentions \"kept existing date 2024:03:15 09:30:00\"",
+          "ok": true,
+          "detail": "kept existing date 2024:03:15 09:30:00 (HEIC, file left as-is)"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "HEIC-date-no-gps",
+      "desc": "HEIC with date but no GPS while Google has one: say GPS not written",
+      "file": "IMG_8002.HEIC",
+      "status": "already_ok",
+      "note": "kept existing date 2024:03:16 10:00:00 (HEIC, file left as-is); Google has a location for this photo, but GPS cannot be written into HEIC yet",
+      "before": {
+        "date": "2024:03:16 10:00:00",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2024:03:16 10:00:00",
+        "offset": "",
+        "gps": "—",
+        "fileDate": "2024-03-16 03:00 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got already_ok want already_ok"
+        },
+        {
+          "name": "bytes unchanged",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "report note mentions \"GPS cannot be written into HEIC\"",
+          "ok": true,
+          "detail": "kept existing date 2024:03:16 10:00:00 (HEIC, file left as-is); Google has a location for this photo, but GPS cannot be written into HEIC yet"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "NOJSON-camera-has-date",
+      "desc": "no JSON (part missing) but camera EXIF date: report \"already has date\", file date from EXIF (local tz)",
+      "file": "DSC_9001.jpg",
+      "status": "already_ok",
+      "note": "no JSON, but the file already has its date (2017:09:10 11:12:13) — file date set from it",
+      "before": {
+        "date": "2017:09:10 11:12:13",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2017:09:10 11:12:13",
+        "offset": "",
+        "gps": "—",
+        "fileDate": "2017-09-10 15:12 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got already_ok want already_ok"
+        },
+        {
+          "name": "bytes unchanged",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "file date after unzip",
+          "ok": true,
+          "detail": "2017-09-10T15:12:13.000Z"
+        },
+        {
+          "name": "report note mentions \"already has its date\"",
+          "ok": true,
+          "detail": "no JSON, but the file already has its date (2017:09:10 11:12:13) — file date set from it"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "NOJSON-heic-offset",
+      "desc": "no JSON, HEIC with date + OffsetTimeOriginal: file date uses the offset, not the chosen tz",
+      "file": "IMG_9002.HEIC",
+      "status": "already_ok",
+      "note": "no JSON, but the file already has its date (2024:03:15 09:30:00 +07:00) — file date set from it",
+      "before": {
+        "date": "2024:03:15 09:30:00",
+        "gps": "10.7769, 106.7009",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2024:03:15 09:30:00",
+        "offset": "+07:00",
+        "gps": "10.7769, 106.7009",
+        "fileDate": "2024-03-15 02:30 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got already_ok want already_ok"
+        },
+        {
+          "name": "bytes unchanged",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "file date after unzip",
+          "ok": true,
+          "detail": "2024-03-15T02:30:00.000Z"
+        },
+        {
+          "name": "report note mentions \"2024:03:15 09:30:00 +07:00\"",
+          "ok": true,
+          "detail": "no JSON, but the file already has its date (2024:03:15 09:30:00 +07:00) — file date set from it"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "K7-live-photo-mov",
+      "desc": "IMG_0012.MOV (no JSON) borrows JSON of IMG_0012.HEIC",
+      "file": "IMG_0012.MOV",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "0000:00:00 00:00:00",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:05:04 20:00:00",
+        "offset": "",
+        "gps": "—",
+        "fileDate": "2019-05-04 20:00 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "QuickTime CreateDate (UTC)",
+          "ok": true,
+          "detail": "got 2019:05:04 20:00:00 want 2019:05:04 20:00:00"
+        },
+        {
+          "name": "file date after unzip",
+          "ok": true,
+          "detail": "2019-05-04T20:00:00.000Z"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "K8-pixel-motion-still",
+      "desc": "PXL_….MP.jpg with supplemental JSON cut at 46",
+      "file": "PXL_20190712_101010101.MP.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:07:12 05:50:00",
+        "offset": "-04:00",
+        "gps": "—",
+        "fileDate": "2019-07-12 09:50 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:07:12 05:50:00 want 2019:07:12 05:50:00"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -04:00 want -04:00"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "K8-pixel-motion-video",
+      "desc": "PXL_….MP (MP4, no JSON) borrows from .MP.jpg — JSON beats UTC name",
+      "file": "PXL_20190712_101010101.MP",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "0000:00:00 00:00:00",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:07:12 09:50:00",
+        "offset": "",
+        "gps": "—",
+        "fileDate": "2019-07-12 09:50 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "QuickTime CreateDate (UTC)",
+          "ok": true,
+          "detail": "got 2019:07:12 09:50:00 want 2019:07:12 09:50:00"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "VID-own-json",
+      "desc": "MP4 with creation_time 0 + own JSON",
+      "file": "VID_0014.mp4",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "0000:00:00 00:00:00",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:05:16 09:46:40",
+        "offset": "",
+        "gps": "—",
+        "fileDate": "2019-05-16 09:46 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "QuickTime CreateDate (UTC)",
+          "ok": true,
+          "detail": "got 2019:05:16 09:46:40 want 2019:05:16 09:46:40"
+        },
+        {
+          "name": "file date after unzip",
+          "ok": true,
+          "detail": "2019-05-16T09:46:40.000Z"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "K14-video-already-dated",
+      "desc": "MP4 already dated: fill mode keeps bytes; overwrite mode replaces",
+      "file": "VID_0015.mp4",
+      "status": "already_ok",
+      "note": "kept existing date 2016-02-03T04:05:06.000Z",
+      "before": {
+        "date": "2016:02:03 04:05:06",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2016:02:03 04:05:06",
+        "offset": "",
+        "gps": "—",
+        "fileDate": "2019-05-27 23:33 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got already_ok want already_ok"
+        },
+        {
+          "name": "bytes unchanged",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "file date after unzip",
+          "ok": true,
+          "detail": "2019-05-27T23:33:20.000Z"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "K14-camera-jpeg",
+      "desc": "camera JPEG with date+GPS: fill keeps bytes + flags conflict; overwrite replaces, keeps Make + thumbnail",
+      "file": "DSC_0016.jpg",
+      "status": "already_ok",
+      "note": "kept existing date 2018:05:06 07:08:09; DATE CONFLICT: Google says 2019:06:02 14:26:40 — use \"overwrite\" mode to apply",
+      "before": {
+        "date": "2018:05:06 07:08:09",
+        "gps": "48.8584, 2.2945",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2018:05:06 07:08:09",
+        "offset": "",
+        "gps": "48.8584, 2.2945",
+        "fileDate": "2019-06-02 18:26 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got already_ok want already_ok"
+        },
+        {
+          "name": "bytes unchanged",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "report note mentions \"DATE CONFLICT\"",
+          "ok": true,
+          "detail": "kept existing date 2018:05:06 07:08:09; DATE CONFLICT: Google says 2019:06:02 14:26:40 — use \"overwrite\" mode to apply"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "K14-dslr-no-gps",
+      "desc": "EXIF date but no GPS: add GPS, keep date/exposure/thumbnail",
+      "file": "DSC_0017.jpg",
+      "status": "fixed",
+      "note": "kept existing date 2017:09:10 11:12:13",
+      "before": {
+        "date": "2017:09:10 11:12:13",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2017:09:10 11:12:13",
+        "offset": "",
+        "gps": "48.8566, 2.3522",
+        "fileDate": "2017-09-10 11:12 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "GPS latitude",
+          "ok": true,
+          "detail": "got 48.856613"
+        },
+        {
+          "name": "GPS longitude",
+          "ok": true,
+          "detail": "got 2.352222"
+        },
+        {
+          "name": "kept ExifIFD:DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2017:09:10 11:12:13"
+        },
+        {
+          "name": "kept IFD0:Make",
+          "ok": true,
+          "detail": "got Nikon"
+        },
+        {
+          "name": "kept ExifIFD:ExposureTime",
+          "ok": true,
+          "detail": "got 0.004"
+        },
+        {
+          "name": "kept ExifIFD:FNumber",
+          "ok": true,
+          "detail": "got 5.6"
+        },
+        {
+          "name": "kept ExifIFD:ISO",
+          "ok": true,
+          "detail": "got 200"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "EXIF-merge-II",
+      "desc": "EXIF without date (little-endian): add date, keep Orientation=6",
+      "file": "IMG_0018.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:01:01 22:33:20",
+        "offset": "-05:00",
+        "gps": "—",
+        "fileDate": "2019-01-02 03:33 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:01:01 22:33:20 want 2019:01:01 22:33:20"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -05:00 want -05:00"
+        },
+        {
+          "name": "kept IFD0:Orientation",
+          "ok": true,
+          "detail": "got 6"
+        },
+        {
+          "name": "kept IFD0:Model",
+          "ok": true,
+          "detail": "got SM-Fixture"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "EXIF-merge-MM",
+      "desc": "EXIF without date (big-endian MM): add date + GPS, keep byte order & Artist",
+      "file": "IMG_0019.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:01:03 02:20:00",
+        "offset": "-05:00",
+        "gps": "-33.4489, -70.6693",
+        "fileDate": "2019-01-03 07:20 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:01:03 02:20:00 want 2019:01:03 02:20:00"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -05:00 want -05:00"
+        },
+        {
+          "name": "GPS latitude",
+          "ok": true,
+          "detail": "got -33.44889"
+        },
+        {
+          "name": "GPS longitude",
+          "ok": true,
+          "detail": "got -70.669265"
+        },
+        {
+          "name": "kept IFD0:Orientation",
+          "ok": true,
+          "detail": "got 3"
+        },
+        {
+          "name": "kept IFD0:Artist",
+          "ok": true,
+          "detail": "got Fixture Artist"
+        },
+        {
+          "name": "kept File:ExifByteOrder",
+          "ok": true,
+          "detail": "got MM"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "PNG-exif",
+      "desc": "PNG screenshot: write eXIf chunk (date + GPS)",
+      "file": "Screenshot_0020.png",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:01:04 06:06:40",
+        "offset": "-05:00",
+        "gps": "16.4637, 107.5909",
+        "fileDate": "2019-01-04 11:06 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:01:04 06:06:40 want 2019:01:04 06:06:40"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -05:00 want -05:00"
+        },
+        {
+          "name": "GPS latitude",
+          "ok": true,
+          "detail": "got 16.463713"
+        },
+        {
+          "name": "GPS longitude",
+          "ok": true,
+          "detail": "got 107.590866"
+        },
+        {
+          "name": "file date after unzip",
+          "ok": true,
+          "detail": "2019-01-04T11:06:40.000Z"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "PNG-already-dated",
+      "desc": "PNG with eXIf date: unchanged in fill mode",
+      "file": "IMG_0021.png",
+      "status": "already_ok",
+      "note": "kept existing date 2015:04:03 02:01:00",
+      "before": {
+        "date": "2015:04:03 02:01:00",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2015:04:03 02:01:00",
+        "offset": "",
+        "gps": "—",
+        "fileDate": "2015-04-03 02:01 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got already_ok want already_ok"
+        },
+        {
+          "name": "bytes unchanged",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "GIF-date-only",
+      "desc": "GIF: file date only",
+      "file": "ANIM_0022.gif",
+      "status": "file_date_only",
+      "note": ".gif: metadata not writable in browser — file date set",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "—",
+        "offset": "",
+        "gps": "—",
+        "fileDate": "2019-01-05 14:53 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got file_date_only want file_date_only"
+        },
+        {
+          "name": "bytes unchanged",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "file date after unzip",
+          "ok": true,
+          "detail": "2019-01-05T14:53:20.000Z"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "WEBP-date-only",
+      "desc": "WebP: file date only",
+      "file": "IMG_0023.webp",
+      "status": "file_date_only",
+      "note": ".webp: metadata not writable in browser — file date set",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "—",
+        "offset": "",
+        "gps": "—",
+        "fileDate": "2019-01-06 18:40 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got file_date_only want file_date_only"
+        },
+        {
+          "name": "bytes unchanged",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "file date after unzip",
+          "ok": true,
+          "detail": "2019-01-06T18:40:00.000Z"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "K11-filename-date",
+      "desc": "no JSON, date in file name (local time)",
+      "file": "IMG_20190305_141516.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:03:05 14:15:16",
+        "offset": "-05:00",
+        "gps": "—",
+        "fileDate": "2019-03-05 19:15 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:03:05 14:15:16"
+        },
+        {
+          "name": "file date after unzip",
+          "ok": true,
+          "detail": "2019-03-05T19:15:16.000Z"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "K11-no-json-no-date",
+      "desc": "no JSON, nothing to guess → untouched + reported",
+      "file": "random_photo.jpg",
+      "status": "no_json",
+      "note": "no JSON found",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "—",
+        "offset": "",
+        "gps": "—",
+        "fileDate": "2024-05-01 00:00 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got no_json want no_json"
+        },
+        {
+          "name": "bytes unchanged",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "GPS-from-geoDataExif",
+      "desc": "geoData is 0,0 → use geoDataExif",
+      "file": "IMG_0026.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:01:07 17:26:40",
+        "offset": "-05:00",
+        "gps": "16.4637, 107.5909",
+        "fileDate": "2019-01-07 22:26 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:01:07 17:26:40 want 2019:01:07 17:26:40"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -05:00 want -05:00"
+        },
+        {
+          "name": "GPS latitude",
+          "ok": true,
+          "detail": "got 16.463713"
+        },
+        {
+          "name": "GPS longitude",
+          "ok": true,
+          "detail": "got 107.590866"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "GPS-none",
+      "desc": "geoData and geoDataExif both 0,0 → no GPS written",
+      "file": "IMG_0027.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:01:08 21:13:20",
+        "offset": "-05:00",
+        "gps": "—",
+        "fileDate": "2019-01-09 02:13 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:01:08 21:13:20 want 2019:01:08 21:13:20"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -05:00 want -05:00"
+        },
+        {
+          "name": "no GPS written",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "GPS-south-west-below-sea",
+      "desc": "negative lat/lon and negative altitude",
+      "file": "IMG_0028.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:01:10 01:00:00",
+        "offset": "-05:00",
+        "gps": "-33.4489, -70.6693",
+        "fileDate": "2019-01-10 06:00 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:01:10 01:00:00 want 2019:01:10 01:00:00"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -05:00 want -05:00"
+        },
+        {
+          "name": "GPS latitude",
+          "ok": true,
+          "detail": "got -33.44889"
+        },
+        {
+          "name": "GPS longitude",
+          "ok": true,
+          "detail": "got -70.669265"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "OLD-1975",
+      "desc": "scanned 1975 photo (date set in Google Photos)",
+      "file": "Scan_1975.jpg",
+      "status": "fixed",
+      "note": "date before 1980: Windows file date shows 1980 (EXIF is correct)",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "1975:06:13 20:00:00",
+        "offset": "-04:00",
+        "gps": "—",
+        "fileDate": "1975-06-14 00:00 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 1975:06:13 20:00:00 want 1975:06:13 20:00:00"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -04:00 want -04:00"
+        },
+        {
+          "name": "file date after unzip",
+          "ok": true,
+          "detail": "1975-06-14T00:00:00.000Z"
+        },
+        {
+          "name": "report note mentions \"before 1980\"",
+          "ok": true,
+          "detail": "date before 1980: Windows file date shows 1980 (EXIF is correct)"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "OLD-1962-negative-ts",
+      "desc": "negative Unix timestamp (1962)",
+      "file": "Scan_1962.jpg",
+      "status": "fixed",
+      "note": "date before 1980: Windows file date shows 1980 (EXIF is correct)",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "1962:05:25 01:20:00",
+        "offset": "-04:00",
+        "gps": "—",
+        "fileDate": "1979-12-31 17:00 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 1962:05:25 01:20:00 want 1962:05:25 01:20:00"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -04:00 want -04:00"
+        },
+        {
+          "name": "report note mentions \"before 1980\"",
+          "ok": true,
+          "detail": "date before 1980: Windows file date shows 1980 (EXIF is correct)"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "JSON-creationTime-only",
+      "desc": "no photoTakenTime → creationTime, flagged in report",
+      "file": "IMG_0031.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:01:11 04:46:40",
+        "offset": "-05:00",
+        "gps": "—",
+        "fileDate": "2019-01-11 09:46 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:01:11 04:46:40 want 2019:01:11 04:46:40"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -05:00 want -05:00"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "K10-unicode-nfd",
+      "desc": "Vietnamese name stored NFD (macOS) vs NFC JSON",
+      "file": "Ảnh_Đà_Lạt_2019.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:01:12 08:33:20",
+        "offset": "-05:00",
+        "gps": "—",
+        "fileDate": "2019-01-12 13:33 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:01:12 08:33:20 want 2019:01:12 08:33:20"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -05:00 want -05:00"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "ALBUM-own-json",
+      "desc": "album copy with same file name gets the album JSON, not the year-folder one",
+      "file": "IMG_0001.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:07:03 20:26:40",
+        "offset": "-04:00",
+        "gps": "16.4637, 107.5909",
+        "fileDate": "2019-07-04 00:26 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:07:03 20:26:40 want 2019:07:03 20:26:40"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -04:00 want -04:00"
+        },
+        {
+          "name": "GPS latitude",
+          "ok": true,
+          "detail": "got 16.463713"
+        },
+        {
+          "name": "GPS longitude",
+          "ok": true,
+          "detail": "got 107.590866"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "K12-cross-part",
+      "desc": "photo in part 1, JSON in part 2 (ZIP64 part)",
+      "file": "IMG_0034.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:01:13 12:20:00",
+        "offset": "-05:00",
+        "gps": "—",
+        "fileDate": "2019-01-13 17:20 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:01:13 12:20:00 want 2019:01:13 12:20:00"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -05:00 want -05:00"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "CORRUPT-jpeg",
+      "desc": "truncated JPEG: no crash, copied unchanged, file date set",
+      "file": "IMG_0036.jpg",
+      "status": "file_date_only",
+      "note": "could not edit file (Truncated JPEG segment) — copied unchanged, file date set",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "—",
+        "offset": "",
+        "gps": "—",
+        "fileDate": "2019-01-14 21:06 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got file_date_only want file_date_only"
+        },
+        {
+          "name": "bytes unchanged",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "file date after unzip",
+          "ok": true,
+          "detail": "2019-01-14T21:06:40.000Z"
+        },
+        {
+          "name": "report note mentions \"could not edit\"",
+          "ok": true,
+          "detail": "could not edit file (Truncated JPEG segment) — copied unchanged, file date set"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "K9-no-extension-json",
+      "desc": "IMG_0037.jpg ↔ IMG_0037.json",
+      "file": "IMG_0037.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:01:15 19:53:20",
+        "offset": "-05:00",
+        "gps": "—",
+        "fileDate": "2019-01-16 00:53 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:01:15 19:53:20 want 2019:01:15 19:53:20"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -05:00 want -05:00"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "UPPERCASE-ext",
+      "desc": "IMG_0038.JPG + IMG_0038.JPG.json",
+      "file": "IMG_0038.JPG",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:01:16 23:40:00",
+        "offset": "-05:00",
+        "gps": "—",
+        "fileDate": "2019-01-17 04:40 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:01:16 23:40:00 want 2019:01:16 23:40:00"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -05:00 want -05:00"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "AMBIGUOUS-no-guess",
+      "desc": "two different-date sidecars fit, no title → report, do not write",
+      "file": "Weird_export_with_two_candidate_sidecars_for_one_photo.jpg",
+      "status": "ambiguous",
+      "note": "several JSON files could belong to this file (Weird_export_with_two_candidate_sidecars_for_o.json | Weird_export_with_two_candidate_sidecars_for_on.json) — not guessing",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "—",
+        "offset": "",
+        "gps": "—",
+        "fileDate": "2024-05-01 00:00 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got ambiguous want ambiguous"
+        },
+        {
+          "name": "bytes unchanged",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "REAL-long-name-no-cut",
+      "desc": "205-char name, full \".supplemental-metadata.json\" (no 51-char cut), \"'\"→\"_\", WebP",
+      "file": "AI image 2024-02-09 16.20.05 - A watercolor map of an imaginary island with the words _Here be friendly dragons_ in hand lettering, pastel sea, tiny lighthouse, 海の竜 (_dragon of the sea_) on the corner.WEBP",
+      "status": "file_date_only",
+      "note": ".webp: metadata not writable in browser — file date set",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "—",
+        "offset": "",
+        "gps": "—",
+        "fileDate": "2024-02-09 09:20 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got file_date_only want file_date_only"
+        },
+        {
+          "name": "bytes unchanged",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "file date after unzip",
+          "ok": true,
+          "detail": "2024-02-09T09:20:05.000Z"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "REAL-apostrophe-title-A",
+      "desc": "cut JSON names disambiguated by a title containing \"'\" (file has \"_\") — A",
+      "file": "Screenshot_20190703-101010_Don_t Stop Me Now Queen Live Alpha.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:07:03 06:10:10",
+        "offset": "-04:00",
+        "gps": "—",
+        "fileDate": "2019-07-03 10:10 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:07:03 06:10:10 want 2019:07:03 06:10:10"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -04:00 want -04:00"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "REAL-apostrophe-title-B",
+      "desc": "same, B: must not get A's date via the (1) counter",
+      "file": "Screenshot_20190703-101010_Don_t Stop Me Now Queen Live Beta.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:07:04 06:10:10",
+        "offset": "-04:00",
+        "gps": "—",
+        "fileDate": "2019-07-04 10:10 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:07:04 06:10:10 want 2019:07:04 06:10:10"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -04:00 want -04:00"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "UNKNOWN-char-substitution",
+      "desc": "Google swaps a char we do not know (\"&\"→\"_\"): titles never match → report ambiguous, never pick by (n)",
+      "file": "Screenshot_20190705-121212_Rock_Roll Night Show Part Two.jpg",
+      "status": "ambiguous",
+      "note": "several JSON files could belong to this file (Screenshot_20190705-121212_Rock_Roll Night Sho.json | Screenshot_20190705-121212_Rock_Roll Night Sho(1).json) — not guessing",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "—",
+        "offset": "",
+        "gps": "—",
+        "fileDate": "2024-05-01 00:00 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got ambiguous want ambiguous"
+        },
+        {
+          "name": "bytes unchanged",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "REAL-jpeg-named-png",
+      "desc": "JPEG content with a .png name (98 such files in the real export): detect by content, write EXIF",
+      "file": "Screenshot_9101.png",
+      "status": "fixed",
+      "note": "content is JPEG despite the .png name",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2024:06:10 02:13:20",
+        "offset": "-04:00",
+        "gps": "16.4637, 107.5909",
+        "fileDate": "2024-06-10 06:13 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2024:06:10 02:13:20 want 2024:06:10 02:13:20"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -04:00 want -04:00"
+        },
+        {
+          "name": "GPS latitude",
+          "ok": true,
+          "detail": "got 16.463713"
+        },
+        {
+          "name": "GPS longitude",
+          "ok": true,
+          "detail": "got 107.590866"
+        },
+        {
+          "name": "report note mentions \"content is JPEG despite the .png name\"",
+          "ok": true,
+          "detail": "content is JPEG despite the .png name"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "REAL-jpeg-named-heic",
+      "desc": "JPEG content with a .HEIC name: detect by content, write EXIF",
+      "file": "IMG_9102.HEIC",
+      "status": "fixed",
+      "note": "content is JPEG despite the .heic name",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2024:06:11 06:00:00",
+        "offset": "-04:00",
+        "gps": "—",
+        "fileDate": "2024-06-11 10:00 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2024:06:11 06:00:00 want 2024:06:11 06:00:00"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -04:00 want -04:00"
+        },
+        {
+          "name": "report note mentions \"content is JPEG\"",
+          "ok": true,
+          "detail": "content is JPEG despite the .heic name"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "REAL-editor-zero-entry",
+      "desc": "EXIF with an all-zero entry (photo editor bug): skip it, add date, keep Make + ColorSpace",
+      "file": "IMG_9103.jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2024:06:12 09:46:40",
+        "offset": "-04:00",
+        "gps": "—",
+        "fileDate": "2024-06-12 13:46 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2024:06:12 09:46:40 want 2024:06:12 09:46:40"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -04:00 want -04:00"
+        },
+        {
+          "name": "kept IFD0:Make",
+          "ok": true,
+          "detail": "got Editr"
+        },
+        {
+          "name": "kept ExifIFD:ColorSpace",
+          "ok": true,
+          "detail": "got 1"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "REAL-same-name-2024",
+      "desc": "IMG_7777.JPG in the 2024 folder gets its own JSON",
+      "file": "IMG_7777.JPG",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2024:05:29 12:26:40",
+        "offset": "-04:00",
+        "gps": "—",
+        "fileDate": "2024-05-29 16:26 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2024:05:29 12:26:40 want 2024:05:29 12:26:40"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -04:00 want -04:00"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "REAL-same-name-other-year",
+      "desc": "different photo, same camera name in 2017 folder: must NOT borrow the 2024 JSON",
+      "file": "IMG_7777.JPG",
+      "status": "no_json",
+      "note": "no JSON found",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "—",
+        "offset": "",
+        "gps": "—",
+        "fileDate": "2024-05-01 00:00 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got no_json want no_json"
+        },
+        {
+          "name": "bytes unchanged",
+          "ok": true,
+          "detail": ""
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    },
+    {
+      "id": "CSV-comma-name",
+      "desc": "file name with comma and quote survives CSV report",
+      "file": "IMG_0042, \"copy\".jpg",
+      "status": "fixed",
+      "note": "",
+      "before": {
+        "date": "—",
+        "gps": "—",
+        "fileDate": "2024-05-01 (export day)"
+      },
+      "after": {
+        "date": "2019:01:20 11:00:00",
+        "offset": "-05:00",
+        "gps": "—",
+        "fileDate": "2019-01-20 16:00 UTC"
+      },
+      "pass": true,
+      "checks": [
+        {
+          "name": "report status",
+          "ok": true,
+          "detail": "got fixed want fixed"
+        },
+        {
+          "name": "DateTimeOriginal",
+          "ok": true,
+          "detail": "got 2019:01:20 11:00:00 want 2019:01:20 11:00:00"
+        },
+        {
+          "name": "OffsetTimeOriginal",
+          "ok": true,
+          "detail": "got -05:00 want -05:00"
+        },
+        {
+          "name": "no collateral change to existing tags",
+          "ok": true,
+          "detail": ""
+        }
+      ]
+    }
+  ]
+}

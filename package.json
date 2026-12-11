@@ -1,0 +1,20 @@
+{
+  "name": "takeout-fixer-public-audit",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Reproducible black-box audit of Takeout Photo Fixer (browser app) on a synthetic Google Takeout fixture",
+  "scripts": {
+    "audit": "node scripts/run-audit.mjs",
+    "audit:video": "node scripts/run-audit.mjs --video"
+  },
+  "devDependencies": {
+    "exiftool-vendored": "39.2.0",
+    "playwright-core": "1.66.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/khangtranan/takeout-fixer-audit"
+  }
+}

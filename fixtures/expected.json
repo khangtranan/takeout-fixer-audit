@@ -1,0 +1,654 @@
+{
+  "timeZone": "America/New_York",
+  "mode": "fill",
+  "guessFromFilename": true,
+  "keepJson": true,
+  "cases": [
+    {
+      "id": "K1-old-style",
+      "desc": "IMG.jpg + IMG.jpg.json (old naming)",
+      "path": "Takeout/Google Photos/Photos from 2019/IMG_0001.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1562169600,
+        "gps": {
+          "lat": 21.028511,
+          "lon": 105.804817,
+          "alt": 12.5
+        },
+        "mtime": 1562169600,
+        "fixedLocal": "2019:07:03 12:00:00",
+        "fixedOffset": "-04:00"
+      }
+    },
+    {
+      "id": "K2-supplemental",
+      "desc": ".supplemental-metadata.json (2024+ naming), no GPS in JSON",
+      "path": "Takeout/Google Photos/Photos from 2019/IMG_0002.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1547035200,
+        "noGps": true,
+        "mtime": 1547035200,
+        "fixedLocal": "2019:01:09 07:00:00",
+        "fixedOffset": "-05:00"
+      }
+    },
+    {
+      "id": "K3-supp-cut-46",
+      "desc": "supplemental name cut at 46 chars → \".supplemental-metada.json\"; DST start edge",
+      "path": "Takeout/Google Photos/Photos from 2019/PXL_20190518_123456789.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1552203000,
+        "mtime": 1552203000,
+        "fixedLocal": "2019:03:10 03:30:00",
+        "fixedOffset": "-04:00",
+        "source": "json:photoTakenTime"
+      }
+    },
+    {
+      "id": "K3-supp-cut-short",
+      "desc": "supplemental cut to \".supplem.json\"; JSON beats date in file name; DST end (1st 01:30)",
+      "path": "Takeout/Google Photos/Photos from 2019/Screenshot_20190601-101112_Messages.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1572759000,
+        "fixedLocal": "2019:11:03 01:30:00",
+        "fixedOffset": "-04:00",
+        "source": "json:photoTakenTime"
+      }
+    },
+    {
+      "id": "K3-supp-cut-title-differs",
+      "desc": "cut supplemental name, title ≠ file name (renamed upload): must match by file name",
+      "path": "Takeout/Google Photos/Photos from 2019/PXL_20190520_111111111.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1558350000
+      }
+    },
+    {
+      "id": "TZ-dst-repeated-hour",
+      "desc": "DST end, 2nd 01:30 — same wall clock, offset must differ",
+      "path": "Takeout/Google Photos/Photos from 2019/IMG_0005.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1572762600,
+        "fixedLocal": "2019:11:03 01:30:00",
+        "fixedOffset": "-05:00"
+      }
+    },
+    {
+      "id": "K3-long-name-old",
+      "desc": "long media name, old-style JSON cut to 46 chars",
+      "path": "Takeout/Google Photos/Photos from 2019/Screenshot_20190601-101112_Some Very Long App Name Here.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1560000000,
+        "gps": {
+          "lat": 48.856613,
+          "lon": 2.352222,
+          "alt": 35
+        },
+        "mtime": 1560000000
+      }
+    },
+    {
+      "id": "K5-same-46-prefix-A",
+      "desc": "two long names share 46 chars; JSON \"(1)\" disambiguated by title (A)",
+      "path": "Takeout/Google Photos/Photos from 2019/Screenshot_20190702-090807_Another Long Application Alpha.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1561000000
+      }
+    },
+    {
+      "id": "K5-same-46-prefix-B",
+      "desc": "two long names share 46 chars; JSON \"(1)\" disambiguated by title (B)",
+      "path": "Takeout/Google Photos/Photos from 2019/Screenshot_20190702-090807_Another Long Application Beta.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1561500000
+      }
+    },
+    {
+      "id": "K4-dup-old-0",
+      "desc": "IMG_0008.jpg vs IMG_0008(1).jpg — original keeps its own JSON",
+      "path": "Takeout/Google Photos/Photos from 2019/IMG_0008.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1550000000
+      }
+    },
+    {
+      "id": "K4-dup-old-1",
+      "desc": "IMG_0008(1).jpg ↔ IMG_0008.jpg(1).json (bracket swap)",
+      "path": "Takeout/Google Photos/Photos from 2019/IMG_0008(1).jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1551000000
+      }
+    },
+    {
+      "id": "K4-dup-new-1",
+      "desc": "IMG_0009(1).jpg ↔ IMG_0009.jpg.supplemental-metadata(1).json",
+      "path": "Takeout/Google Photos/Photos from 2019/IMG_0009(1).jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1553000000
+      }
+    },
+    {
+      "id": "K4-dup-no-borrow",
+      "desc": "IMG_0044(1).jpg has no own JSON: must NOT borrow IMG_0044.jpg.json",
+      "path": "Takeout/Google Photos/Photos from 2019/IMG_0044(1).jpg",
+      "expect": {
+        "status": "no_json",
+        "unchanged": true
+      }
+    },
+    {
+      "id": "K6-edited",
+      "desc": "IMG_0010-edited.jpg uses IMG_0010.jpg.json; keeps Orientation=6",
+      "path": "Takeout/Google Photos/Photos from 2019/IMG_0010-edited.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1555000000,
+        "gps": {
+          "lat": 21.028511,
+          "lon": 105.804817,
+          "alt": 12.5
+        },
+        "keep": {
+          "IFD0:Orientation": 6,
+          "IFD0:Make": "samsung",
+          "IFD0:ImageDescription": "keep me"
+        }
+      }
+    },
+    {
+      "id": "K6-edited-german",
+      "desc": "-bearbeitet suffix (German UI)",
+      "path": "Takeout/Google Photos/Photos from 2019/IMG_0011-bearbeitet.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1556000000
+      }
+    },
+    {
+      "id": "K7-live-photo-heic",
+      "desc": "HEIC still: not writable → file date only",
+      "path": "Takeout/Google Photos/Photos from 2019/IMG_0012.HEIC",
+      "expect": {
+        "status": "file_date_only",
+        "unchanged": true,
+        "mtime": 1557000000
+      }
+    },
+    {
+      "id": "HEIC-has-date",
+      "desc": "iPhone HEIC with EXIF date + GPS: report \"already has date\", bytes untouched",
+      "path": "Takeout/Google Photos/Ảnh từ năm 2024/IMG_8001.HEIC",
+      "expect": {
+        "status": "already_ok",
+        "unchanged": true,
+        "mtime": 1710469800,
+        "note": "kept existing date 2024:03:15 09:30:00"
+      }
+    },
+    {
+      "id": "HEIC-date-no-gps",
+      "desc": "HEIC with date but no GPS while Google has one: say GPS not written",
+      "path": "Takeout/Google Photos/Ảnh từ năm 2024/IMG_8002.HEIC",
+      "expect": {
+        "status": "already_ok",
+        "unchanged": true,
+        "note": "GPS cannot be written into HEIC"
+      }
+    },
+    {
+      "id": "NOJSON-camera-has-date",
+      "desc": "no JSON (part missing) but camera EXIF date: report \"already has date\", file date from EXIF (local tz)",
+      "path": "Takeout/Google Photos/Ảnh từ năm 2017/DSC_9001.jpg",
+      "expect": {
+        "status": "already_ok",
+        "unchanged": true,
+        "mtime": 1505056333,
+        "note": "already has its date"
+      }
+    },
+    {
+      "id": "NOJSON-heic-offset",
+      "desc": "no JSON, HEIC with date + OffsetTimeOriginal: file date uses the offset, not the chosen tz",
+      "path": "Takeout/Google Photos/Ảnh từ năm 2017/IMG_9002.HEIC",
+      "expect": {
+        "status": "already_ok",
+        "unchanged": true,
+        "mtime": 1710469800,
+        "note": "2024:03:15 09:30:00 +07:00"
+      }
+    },
+    {
+      "id": "K7-live-photo-mov",
+      "desc": "IMG_0012.MOV (no JSON) borrows JSON of IMG_0012.HEIC",
+      "path": "Takeout/Google Photos/Photos from 2019/IMG_0012.MOV",
+      "expect": {
+        "status": "fixed",
+        "qt": 1557000000,
+        "mtime": 1557000000
+      }
+    },
+    {
+      "id": "K8-pixel-motion-still",
+      "desc": "PXL_….MP.jpg with supplemental JSON cut at 46",
+      "path": "Takeout/Google Photos/Photos from 2019/PXL_20190712_101010101.MP.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1562925000
+      }
+    },
+    {
+      "id": "K8-pixel-motion-video",
+      "desc": "PXL_….MP (MP4, no JSON) borrows from .MP.jpg — JSON beats UTC name",
+      "path": "Takeout/Google Photos/Photos from 2019/PXL_20190712_101010101.MP",
+      "expect": {
+        "status": "fixed",
+        "qt": 1562925000
+      }
+    },
+    {
+      "id": "VID-own-json",
+      "desc": "MP4 with creation_time 0 + own JSON",
+      "path": "Takeout/Google Photos/Photos from 2019/VID_0014.mp4",
+      "expect": {
+        "status": "fixed",
+        "qt": 1558000000,
+        "mtime": 1558000000
+      }
+    },
+    {
+      "id": "K14-video-already-dated",
+      "desc": "MP4 already dated: fill mode keeps bytes; overwrite mode replaces",
+      "path": "Takeout/Google Photos/Photos from 2019/VID_0015.mp4",
+      "expect": {
+        "status": "already_ok",
+        "unchanged": true,
+        "mtime": 1559000000
+      }
+    },
+    {
+      "id": "K14-camera-jpeg",
+      "desc": "camera JPEG with date+GPS: fill keeps bytes + flags conflict; overwrite replaces, keeps Make + thumbnail",
+      "path": "Takeout/Google Photos/Photos from 2019/DSC_0016.jpg",
+      "expect": {
+        "status": "already_ok",
+        "unchanged": true,
+        "note": "DATE CONFLICT"
+      }
+    },
+    {
+      "id": "K14-dslr-no-gps",
+      "desc": "EXIF date but no GPS: add GPS, keep date/exposure/thumbnail",
+      "path": "Takeout/Google Photos/Photos from 2019/DSC_0017.jpg",
+      "expect": {
+        "status": "fixed",
+        "gps": {
+          "lat": 48.856613,
+          "lon": 2.352222,
+          "alt": 35
+        },
+        "keep": {
+          "ExifIFD:DateTimeOriginal": "2017:09:10 11:12:13",
+          "IFD0:Make": "Nikon",
+          "ExifIFD:ExposureTime": 0.004,
+          "ExifIFD:FNumber": 5.6,
+          "ExifIFD:ISO": 200
+        },
+        "thumbnail": true
+      }
+    },
+    {
+      "id": "EXIF-merge-II",
+      "desc": "EXIF without date (little-endian): add date, keep Orientation=6",
+      "path": "Takeout/Google Photos/Photos from 2019/IMG_0018.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1546400000,
+        "keep": {
+          "IFD0:Orientation": 6,
+          "IFD0:Model": "SM-Fixture"
+        }
+      }
+    },
+    {
+      "id": "EXIF-merge-MM",
+      "desc": "EXIF without date (big-endian MM): add date + GPS, keep byte order & Artist",
+      "path": "Takeout/Google Photos/Photos from 2019/IMG_0019.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1546500000,
+        "gps": {
+          "lat": -33.44889,
+          "lon": -70.669265,
+          "alt": -12.25
+        },
+        "keep": {
+          "IFD0:Orientation": 3,
+          "IFD0:Artist": "Fixture Artist",
+          "File:ExifByteOrder": "MM"
+        }
+      }
+    },
+    {
+      "id": "PNG-exif",
+      "desc": "PNG screenshot: write eXIf chunk (date + GPS)",
+      "path": "Takeout/Google Photos/Photos from 2019/Screenshot_0020.png",
+      "expect": {
+        "status": "fixed",
+        "date": 1546600000,
+        "gps": {
+          "lat": 16.463713,
+          "lon": 107.590866,
+          "alt": 8
+        },
+        "mtime": 1546600000
+      }
+    },
+    {
+      "id": "PNG-already-dated",
+      "desc": "PNG with eXIf date: unchanged in fill mode",
+      "path": "Takeout/Google Photos/Photos from 2019/IMG_0021.png",
+      "expect": {
+        "status": "already_ok",
+        "unchanged": true
+      }
+    },
+    {
+      "id": "GIF-date-only",
+      "desc": "GIF: file date only",
+      "path": "Takeout/Google Photos/Photos from 2019/ANIM_0022.gif",
+      "expect": {
+        "status": "file_date_only",
+        "unchanged": true,
+        "mtime": 1546700000
+      }
+    },
+    {
+      "id": "WEBP-date-only",
+      "desc": "WebP: file date only",
+      "path": "Takeout/Google Photos/Photos from 2019/IMG_0023.webp",
+      "expect": {
+        "status": "file_date_only",
+        "unchanged": true,
+        "mtime": 1546800000
+      }
+    },
+    {
+      "id": "K11-filename-date",
+      "desc": "no JSON, date in file name (local time)",
+      "path": "Takeout/Google Photos/Photos from 2019/IMG_20190305_141516.jpg",
+      "expect": {
+        "status": "fixed",
+        "source": "filename",
+        "fixedLocal": "2019:03:05 14:15:16",
+        "fixedOffset": "-05:00",
+        "mtime": 1551813316
+      }
+    },
+    {
+      "id": "K11-no-json-no-date",
+      "desc": "no JSON, nothing to guess → untouched + reported",
+      "path": "Takeout/Google Photos/Photos from 2019/random_photo.jpg",
+      "expect": {
+        "status": "no_json",
+        "unchanged": true
+      }
+    },
+    {
+      "id": "GPS-from-geoDataExif",
+      "desc": "geoData is 0,0 → use geoDataExif",
+      "path": "Takeout/Google Photos/Photos from 2019/IMG_0026.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1546900000,
+        "gps": {
+          "lat": 16.463713,
+          "lon": 107.590866,
+          "alt": 8
+        }
+      }
+    },
+    {
+      "id": "GPS-none",
+      "desc": "geoData and geoDataExif both 0,0 → no GPS written",
+      "path": "Takeout/Google Photos/Photos from 2019/IMG_0027.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1547000000,
+        "noGps": true
+      }
+    },
+    {
+      "id": "GPS-south-west-below-sea",
+      "desc": "negative lat/lon and negative altitude",
+      "path": "Takeout/Google Photos/Photos from 2019/IMG_0028.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1547100000,
+        "gps": {
+          "lat": -33.44889,
+          "lon": -70.669265,
+          "alt": -12.25
+        }
+      }
+    },
+    {
+      "id": "OLD-1975",
+      "desc": "scanned 1975 photo (date set in Google Photos)",
+      "path": "Takeout/Google Photos/Photos from 2019/Scan_1975.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 171936000,
+        "fixedLocal": "1975:06:13 20:00:00",
+        "fixedOffset": "-04:00",
+        "mtime": 171936000,
+        "note": "before 1980"
+      }
+    },
+    {
+      "id": "OLD-1962-negative-ts",
+      "desc": "negative Unix timestamp (1962)",
+      "path": "Takeout/Google Photos/Photos from 2019/Scan_1962.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": -240000000,
+        "fixedLocal": "1962:05:25 01:20:00",
+        "fixedOffset": "-04:00",
+        "note": "before 1980"
+      }
+    },
+    {
+      "id": "JSON-creationTime-only",
+      "desc": "no photoTakenTime → creationTime, flagged in report",
+      "path": "Takeout/Google Photos/Photos from 2019/IMG_0031.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1547200000,
+        "source": "creationTime"
+      }
+    },
+    {
+      "id": "K10-unicode-nfd",
+      "desc": "Vietnamese name stored NFD (macOS) vs NFC JSON",
+      "path": "Takeout/Google Photos/Photos from 2019/Ảnh_Đà_Lạt_2019.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1547300000
+      }
+    },
+    {
+      "id": "ALBUM-own-json",
+      "desc": "album copy with same file name gets the album JSON, not the year-folder one",
+      "path": "Takeout/Google Photos/Trip to Hue/IMG_0001.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1562200000,
+        "gps": {
+          "lat": 16.463713,
+          "lon": 107.590866,
+          "alt": 8
+        }
+      }
+    },
+    {
+      "id": "K12-cross-part",
+      "desc": "photo in part 1, JSON in part 2 (ZIP64 part)",
+      "path": "Takeout/Google Photos/Photos from 2019/IMG_0034.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1547400000
+      }
+    },
+    {
+      "id": "CORRUPT-jpeg",
+      "desc": "truncated JPEG: no crash, copied unchanged, file date set",
+      "path": "Takeout/Google Photos/Photos from 2019/IMG_0036.jpg",
+      "expect": {
+        "status": "file_date_only",
+        "unchanged": true,
+        "mtime": 1547500000,
+        "note": "could not edit"
+      }
+    },
+    {
+      "id": "K9-no-extension-json",
+      "desc": "IMG_0037.jpg ↔ IMG_0037.json",
+      "path": "Takeout/Google Photos/Photos from 2019/IMG_0037.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1547600000
+      }
+    },
+    {
+      "id": "UPPERCASE-ext",
+      "desc": "IMG_0038.JPG + IMG_0038.JPG.json",
+      "path": "Takeout/Google Photos/Photos from 2019/IMG_0038.JPG",
+      "expect": {
+        "status": "fixed",
+        "date": 1547700000
+      }
+    },
+    {
+      "id": "AMBIGUOUS-no-guess",
+      "desc": "two different-date sidecars fit, no title → report, do not write",
+      "path": "Takeout/Google Photos/Photos from 2019/Weird_export_with_two_candidate_sidecars_for_one_photo.jpg",
+      "expect": {
+        "status": "ambiguous",
+        "unchanged": true
+      }
+    },
+    {
+      "id": "REAL-long-name-no-cut",
+      "desc": "205-char name, full \".supplemental-metadata.json\" (no 51-char cut), \"'\"→\"_\", WebP",
+      "path": "Takeout/Google Photos/Ảnh từ năm 2024/AI image 2024-02-09 16.20.05 - A watercolor map of an imaginary island with the words _Here be friendly dragons_ in hand lettering, pastel sea, tiny lighthouse, 海の竜 (_dragon of the sea_) on the corner.WEBP",
+      "expect": {
+        "status": "file_date_only",
+        "unchanged": true,
+        "mtime": 1707470405
+      }
+    },
+    {
+      "id": "REAL-apostrophe-title-A",
+      "desc": "cut JSON names disambiguated by a title containing \"'\" (file has \"_\") — A",
+      "path": "Takeout/Google Photos/Ảnh từ năm 2024/Screenshot_20190703-101010_Don_t Stop Me Now Queen Live Alpha.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1562148610
+      }
+    },
+    {
+      "id": "REAL-apostrophe-title-B",
+      "desc": "same, B: must not get A's date via the (1) counter",
+      "path": "Takeout/Google Photos/Ảnh từ năm 2024/Screenshot_20190703-101010_Don_t Stop Me Now Queen Live Beta.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1562235010
+      }
+    },
+    {
+      "id": "UNKNOWN-char-substitution",
+      "desc": "Google swaps a char we do not know (\"&\"→\"_\"): titles never match → report ambiguous, never pick by (n)",
+      "path": "Takeout/Google Photos/Ảnh từ năm 2024/Screenshot_20190705-121212_Rock_Roll Night Show Part Two.jpg",
+      "expect": {
+        "status": "ambiguous",
+        "unchanged": true
+      }
+    },
+    {
+      "id": "REAL-jpeg-named-png",
+      "desc": "JPEG content with a .png name (98 such files in the real export): detect by content, write EXIF",
+      "path": "Takeout/Google Photos/Ảnh từ năm 2024/Screenshot_9101.png",
+      "expect": {
+        "status": "fixed",
+        "date": 1718000000,
+        "gps": {
+          "lat": 16.463713,
+          "lon": 107.590866,
+          "alt": 8
+        },
+        "note": "content is JPEG despite the .png name"
+      }
+    },
+    {
+      "id": "REAL-jpeg-named-heic",
+      "desc": "JPEG content with a .HEIC name: detect by content, write EXIF",
+      "path": "Takeout/Google Photos/Ảnh từ năm 2024/IMG_9102.HEIC",
+      "expect": {
+        "status": "fixed",
+        "date": 1718100000,
+        "note": "content is JPEG"
+      }
+    },
+    {
+      "id": "REAL-editor-zero-entry",
+      "desc": "EXIF with an all-zero entry (photo editor bug): skip it, add date, keep Make + ColorSpace",
+      "path": "Takeout/Google Photos/Ảnh từ năm 2024/IMG_9103.jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1718200000,
+        "keep": {
+          "IFD0:Make": "Editr",
+          "ExifIFD:ColorSpace": 1
+        }
+      }
+    },
+    {
+      "id": "REAL-same-name-2024",
+      "desc": "IMG_7777.JPG in the 2024 folder gets its own JSON",
+      "path": "Takeout/Google Photos/Ảnh từ năm 2024/IMG_7777.JPG",
+      "expect": {
+        "status": "fixed",
+        "date": 1717000000
+      }
+    },
+    {
+      "id": "REAL-same-name-other-year",
+      "desc": "different photo, same camera name in 2017 folder: must NOT borrow the 2024 JSON",
+      "path": "Takeout/Google Photos/Ảnh từ năm 2017/IMG_7777.JPG",
+      "expect": {
+        "status": "no_json",
+        "unchanged": true
+      }
+    },
+    {
+      "id": "CSV-comma-name",
+      "desc": "file name with comma and quote survives CSV report",
+      "path": "Takeout/Google Photos/Photos from 2019/IMG_0042, \"copy\".jpg",
+      "expect": {
+        "status": "fixed",
+        "date": 1548000000
+      }
+    }
+  ]
+}
